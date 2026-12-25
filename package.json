@@ -1,0 +1,25 @@
+{
+  "name": "atlas-rent",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "vite build",
+    "db": "wrangler d1 execute atlas-rent --local --file=schema.sql",
+    "start": "npm run build && npm run db && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource-variable/readex-pro": "^5.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.5",
+    "wrangler": "^4.177.0"
+  }
+}

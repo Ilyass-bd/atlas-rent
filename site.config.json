@@ -1,0 +1,154 @@
+{
+  "name": "Atlas Rent",
+  "tagline": {
+    "fr": "Location de voitures",
+    "en": "Car rental",
+    "ar": "كراء السيارات"
+  },
+  "whatsappNumber": "+212701146769",
+  "phone": "+212 701 146 769",
+  "address": {
+    "fr": "24 avenue des Orangers, quartier Atlas (adresse fictive)",
+    "en": "24 avenue des Orangers, Atlas district (sample address)",
+    "ar": "24 شارع البرتقال، حي الأطلس (عنوان وهمي)"
+  },
+  "timeZone": "Africa/Casablanca",
+  "places": {
+    "agency": {
+      "fr": "À l’agence",
+      "en": "At the agency",
+      "ar": "في الوكالة"
+    },
+    "airport": {
+      "fr": "À l’aéroport",
+      "en": "At the airport",
+      "ar": "في المطار"
+    },
+    "hotel": {
+      "fr": "À mon hôtel",
+      "en": "At my hotel",
+      "ar": "في الفندق"
+    }
+  },
+  "needs": [
+    {
+      "fr": "Permis de conduire depuis 2 ans au moins",
+      "en": "Driving licence held for at least 2 years",
+      "ar": "رخصة سياقة منذ سنتين على الأقل"
+    },
+    {
+      "fr": "Carte d’identité ou passeport",
+      "en": "Identity card or passport",
+      "ar": "البطاقة الوطنية أو جواز السفر"
+    },
+    {
+      "fr": "Caution à la remise des clés (montant d’exemple : 3 000 DH)",
+      "en": "Deposit when you take the keys (sample amount: 3 000 DH)",
+      "ar": "ضمان عند استلام المفاتيح (مبلغ للمثال: 3000 درهم)"
+    }
+  ],
+  "gearboxes": {
+    "manual": {
+      "fr": "Manuelle",
+      "en": "Manual",
+      "ar": "يدوية"
+    },
+    "auto": {
+      "fr": "Automatique",
+      "en": "Automatic",
+      "ar": "أوتوماتيكية"
+    }
+  },
+  "fuels": {
+    "diesel": {
+      "fr": "Diesel",
+      "en": "Diesel",
+      "ar": "ديزل"
+    },
+    "petrol": {
+      "fr": "Essence",
+      "en": "Petrol",
+      "ar": "بنزين"
+    }
+  },
+  "cars": [
+    {
+      "id": "city-white",
+      "name": {
+        "fr": "Citadine blanche",
+        "en": "White city car",
+        "ar": "سيارة صغيرة بيضاء"
+      },
+      "price": 250,
+      "seats": 5,
+      "gearbox": "manual",
+      "fuel": "petrol",
+      "photo": "/photos/city-white.webp"
+    },
+    {
+      "id": "city-blue",
+      "name": {
+        "fr": "Citadine bleue",
+        "en": "Blue city car",
+        "ar": "سيارة صغيرة زرقاء"
+      },
+      "price": 270,
+      "seats": 5,
+      "gearbox": "auto",
+      "fuel": "petrol",
+      "photo": "/photos/city-blue.webp"
+    },
+    {
+      "id": "hatch-white",
+      "name": {
+        "fr": "Compacte",
+        "en": "Hatchback",
+        "ar": "سيارة مدمجة"
+      },
+      "price": 320,
+      "seats": 5,
+      "gearbox": "manual",
+      "fuel": "diesel",
+      "photo": "/photos/hatch-white.webp"
+    },
+    {
+      "id": "sedan-black",
+      "name": {
+        "fr": "Berline",
+        "en": "Saloon",
+        "ar": "سيدان"
+      },
+      "price": 400,
+      "seats": 5,
+      "gearbox": "auto",
+      "fuel": "diesel",
+      "photo": "/photos/sedan-black.webp"
+    },
+    {
+      "id": "suv-city",
+      "name": {
+        "fr": "SUV compact",
+        "en": "Compact SUV",
+        "ar": "دفع رباعي صغير"
+      },
+      "price": 450,
+      "seats": 5,
+      "gearbox": "manual",
+      "fuel": "diesel",
+      "photo": "/photos/suv-city.webp"
+    },
+    {
+      "id": "suv-white",
+      "name": {
+        "fr": "SUV premium",
+        "en": "Premium SUV",
+        "ar": "دفع رباعي فاخر"
+      },
+      "price": 700,
+      "seats": 5,
+      "gearbox": "auto",
+      "fuel": "petrol",
+      "photo": "/photos/suv-white.webp"
+    }
+  ]
+}

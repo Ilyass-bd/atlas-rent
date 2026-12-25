@@ -1,0 +1,92 @@
+// Interface texts. The agency, its cars and prices are in site.config.json.
+export const locales = { fr: 'fr-MA', en: 'en-GB', ar: 'ar-MA' }
+export const money = (n, lang) => `${new Intl.NumberFormat('fr-FR').format(n)} ${lang === 'ar' ? 'درهم' : 'DH'}`
+export const shortDate = (date, lang) => new Intl.DateTimeFormat(locales[lang], { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`))
+
+/** "1 jour", "3 jours"; Arabic also has its own words for one and two. */
+export function dayCount(n, lang) {
+  if (lang === 'ar') return n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : n <= 10 ? `${n} أيام` : `${n} يوما`
+  if (lang === 'en') return `${n} ${n === 1 ? 'day' : 'days'}`
+  return `${n} ${n === 1 ? 'jour' : 'jours'}`
+}
+
+export const strings = {
+  fr: {
+    skip: 'Aller aux voitures', language: 'Langue', darkMode: 'Mode sombre',
+    title: 'Choisissez vos jours.', titleBold: 'Voyez votre prix.',
+    from: 'Départ', to: 'Retour', badDates: 'Choisissez un retour après le départ, 30 jours au plus, dans les 3 mois.',
+    free: 'Voitures libres : {n} sur {m}, pour {d}', available: 'Libre à vos dates', unavailable: 'Déjà louée à ces dates',
+    perDay: '{p} par jour', seats: '{n} places', choose: 'Choisir', back: 'Retour aux voitures',
+    requestTitle: 'Demander', thisCar: 'cette voiture', total: 'Total',
+    name: 'Votre nom', phone: 'Téléphone (WhatsApp)', phoneHint: '06 12 34 56 78', place: 'Où prendre la voiture', message: 'Message (facultatif)',
+    noCard: 'Aucun paiement en ligne. L’agence vous confirme par téléphone ou WhatsApp.',
+    send: 'Envoyer la demande', sending: 'Envoi…',
+    ok: 'Demande envoyée', okText: 'Les jours ne sont réservés qu’après la confirmation de l’agence.',
+    failed: 'L’envoi a échoué. Réessayez ou écrivez sur WhatsApp.', tooMany: 'Trop de demandes avec ce numéro. Réessayez dans quelques minutes.',
+    taken: 'Cette voiture vient d’être louée à ces dates. Choisissez-en une autre.',
+    busyUnknown: 'Impossible de vérifier les dates. L’agence vous le confirmera.',
+    needs: 'Pour louer, apportez', find: 'Nous trouver', call: 'Appeler', ask: 'WhatsApp', hello: 'Bonjour {s}, je voudrais louer une voiture.',
+    sample: 'Agence de démonstration : voitures et prix d’exemple.', owner: 'Espace propriétaire',
+    errors: { car: 'Choisissez une voiture.', dates: 'Vérifiez les dates.', name: 'Indiquez votre nom.', phone: 'Numéro marocain attendu, par exemple 06 12 34 56 78.', place: 'Choisissez un lieu.' },
+    password: 'Mot de passe', signIn: 'Se connecter', signOut: 'Se déconnecter', site: 'Retour au site',
+    wrong: 'Mot de passe incorrect.', loadError: 'Connexion impossible.', retry: 'Réessayer', loading: 'Chargement…',
+    planning: 'Planning', earlier: 'Semaine d’avant', later: 'Semaine d’après', car: 'Voiture',
+    booked: 'Louée', waiting: 'En attente', freeDay: 'Libre',
+    requests: 'Demandes à traiter', noRequests: 'Aucune demande en attente.', confirm: 'Confirmer', refuse: 'Refuser',
+    clash: 'Ces jours sont déjà pris pour cette voiture.',
+    upcoming: 'Locations à venir', noUpcoming: 'Aucune location à venir.', cancel: 'Annuler', confirmCancel: 'Libérer ces jours ({n}) ?',
+    blockTitle: 'Bloquer des jours', blockHelp: 'Pour une réservation par téléphone ou une réparation.', note: 'Note (facultatif)', blockSend: 'Bloquer', blocked: 'Jours bloqués',
+  },
+  en: {
+    skip: 'Skip to the cars', language: 'Language', darkMode: 'Dark mode',
+    title: 'Choose your days.', titleBold: 'See your price.',
+    from: 'Pick up', to: 'Return', badDates: 'Choose a return after the pick-up, 30 days at most, within 3 months.',
+    free: 'Free cars: {n} of {m}, for {d}', available: 'Free on your dates', unavailable: 'Already rented on these dates',
+    perDay: '{p} a day', seats: '{n} seats', choose: 'Choose', back: 'Back to the cars',
+    requestTitle: 'Request', thisCar: 'this car', total: 'Total',
+    name: 'Your name', phone: 'Phone (WhatsApp)', phoneHint: '06 12 34 56 78', place: 'Where to collect the car', message: 'Message (optional)',
+    noCard: 'No online payment. The agency confirms by phone or WhatsApp.',
+    send: 'Send request', sending: 'Sending…',
+    ok: 'Request sent', okText: 'The days are booked only once the agency confirms.',
+    failed: 'Sending failed. Try again or write on WhatsApp.', tooMany: 'Too many requests with this number. Try again in a few minutes.',
+    taken: 'This car has just been rented for these dates. Choose another one.',
+    busyUnknown: 'Dates could not be checked. The agency will confirm them.',
+    needs: 'To rent, bring', find: 'Find us', call: 'Call', ask: 'WhatsApp', hello: 'Hello {s}, I would like to rent a car.',
+    sample: 'Demo agency: sample cars and prices.', owner: 'Owner area',
+    errors: { car: 'Choose a car.', dates: 'Check the dates.', name: 'Enter your name.', phone: 'Enter a Moroccan number, for example 06 12 34 56 78.', place: 'Choose a place.' },
+    password: 'Password', signIn: 'Sign in', signOut: 'Sign out', site: 'Back to the site',
+    wrong: 'Wrong password.', loadError: 'Could not connect.', retry: 'Retry', loading: 'Loading…',
+    planning: 'Planning', earlier: 'Week before', later: 'Week after', car: 'Car',
+    booked: 'Rented', waiting: 'Waiting', freeDay: 'Free',
+    requests: 'Requests to answer', noRequests: 'No request is waiting.', confirm: 'Confirm', refuse: 'Refuse',
+    clash: 'Those days are already taken for this car.',
+    upcoming: 'Coming rentals', noUpcoming: 'No rental is coming.', cancel: 'Cancel', confirmCancel: 'Free these days ({n})?',
+    blockTitle: 'Block days', blockHelp: 'For a phone booking or a repair.', note: 'Note (optional)', blockSend: 'Block', blocked: 'Blocked days',
+  },
+  ar: {
+    skip: 'انتقل إلى السيارات', language: 'اللغة', darkMode: 'الوضع الداكن',
+    title: 'اختاروا أيامكم.', titleBold: 'وشاهدوا الثمن.',
+    from: 'الاستلام', to: 'الإرجاع', badDates: 'اختاروا تاريخ إرجاع بعد الاستلام، 30 يوما على الأكثر، خلال 3 أشهر.',
+    free: 'السيارات المتاحة: {n} من {m}، لمدة {d}', available: 'متاحة في تواريخكم', unavailable: 'مكراة في هذه التواريخ',
+    perDay: '{p} لليوم', seats: '{n} مقاعد', choose: 'اختيار', back: 'العودة إلى السيارات',
+    requestTitle: 'اطلبوا', thisCar: 'هذه السيارة', total: 'المجموع',
+    name: 'الاسم', phone: 'الهاتف (واتساب)', phoneHint: '06 12 34 56 78', place: 'مكان استلام السيارة', message: 'رسالة (اختياري)',
+    noCard: 'لا أداء عبر الإنترنت. الوكالة تؤكد بالهاتف أو واتساب.',
+    send: 'إرسال الطلب', sending: 'جار الإرسال…',
+    ok: 'تم إرسال الطلب', okText: 'لا تحجز الأيام إلا بعد تأكيد الوكالة.',
+    failed: 'تعذر الإرسال. أعيدوا المحاولة أو راسلونا على واتساب.', tooMany: 'طلبات كثيرة بهذا الرقم. حاولوا بعد دقائق.',
+    taken: 'تم كراء هذه السيارة للتو في هذه التواريخ. اختاروا سيارة أخرى.',
+    busyUnknown: 'تعذر التحقق من التواريخ. ستؤكدها لكم الوكالة.',
+    needs: 'للكراء، أحضروا', find: 'أين تجدوننا', call: 'اتصلوا', ask: 'واتساب', hello: 'السلام عليكم {s}، أريد كراء سيارة.',
+    sample: 'وكالة تجريبية: السيارات والأثمنة للمثال فقط.', owner: 'فضاء صاحب الوكالة',
+    errors: { car: 'اختاروا سيارة.', dates: 'راجعوا التواريخ.', name: 'اكتبوا اسمكم.', phone: 'رقم مغربي، مثلا 06 12 34 56 78.', place: 'اختاروا المكان.' },
+    password: 'كلمة السر', signIn: 'دخول', signOut: 'خروج', site: 'العودة إلى الموقع',
+    wrong: 'كلمة السر خاطئة.', loadError: 'تعذر الاتصال.', retry: 'إعادة المحاولة', loading: 'جار التحميل…',
+    planning: 'الجدول', earlier: 'الأسبوع السابق', later: 'الأسبوع التالي', car: 'السيارة',
+    booked: 'مكراة', waiting: 'في الانتظار', freeDay: 'متاحة',
+    requests: 'طلبات تنتظر الرد', noRequests: 'لا يوجد طلب في الانتظار.', confirm: 'تأكيد', refuse: 'رفض',
+    clash: 'هذه الأيام محجوزة لهذه السيارة.',
+    upcoming: 'الكراءات القادمة', noUpcoming: 'لا يوجد كراء قادم.', cancel: 'إلغاء', confirmCancel: 'تحرير هذه الأيام ({n})؟',
+    blockTitle: 'حجز أيام', blockHelp: 'لحجز عبر الهاتف أو للإصلاح.', note: 'ملاحظة (اختياري)', blockSend: 'حجز', blocked: 'أيام محجوزة',
+  },
+}
